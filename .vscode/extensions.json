@@ -1,0 +1,32 @@
+{
+  "recommendations": [
+    // 🧠 Core Quality & Formatting
+    "dbaeumer.vscode-eslint",
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    // ⚛️ React / React Native
+    "bradlc.vscode-tailwindcss",
+    "dsznajder.es7-react-js-snippets",
+    "formulahendry.auto-close-tag",
+    "formulahendry.auto-rename-tag",
+    "msjsdiag.vscode-react-native",
+    "yoavbls.pretty-ts-errors",
+    // 🧱 JavaScript / TypeScript Utilities
+    "aaron-bond.better-comments",
+    "christian-kohler.npm-intellisense",
+    "christian-kohler.path-intellisense",
+    "usernamehw.errorlens",
+    "xabikos.javascriptsnippets",
+    // 🧰 Git & Collaboration
+    "donjayamanne.githistory",
+    "eamodio.gitlens",
+    "github.vscode-pull-request-github",
+    // Shell scripts
+    "foxundermoon.shell-format",
+    "timonwong.shellcheck",
+    // 🟩 Node.js Utilities
+    "ms-vscode.vscode-typescript-next",
+    "humao.rest-client",
+    "qwtel.sqlite-viewer"
+  ]
+}

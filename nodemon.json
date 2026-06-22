@@ -1,0 +1,7 @@
+{
+  "watch": ["src"],
+  "ext": "ts,json",
+  "ignore": ["src/**/*.{spec,test}.ts"],
+  "delay": "500",
+  "exec": "node -r tsconfig-paths/register -r ts-node/register src/server.ts"
+}
