@@ -10,21 +10,28 @@
     "dev:build": "swc src -d dist --watch",
     "dev:start": "NODE_ENV=development node dist/server.js",
     "lint": "eslint 'src/**/*.{ts,js}'",
-    "lint:fix": "eslint 'src/**/*.{ts,js}' --fix"
+    "lint:fix": "eslint 'src/**/*.{ts,js}' --fix",
+    "gen:resource": "node -r tsconfig-paths/register -r ts-node/register scripts/gen-resource.ts",
+    "spec:export": "node -r tsconfig-paths/register -r ts-node/register scripts/export-openapi.ts",
+    "gen:dart-client": "npm run spec:export && npx --yes @openapitools/openapi-generator-cli generate -i openapi.json -g dart-dio -o ./clients/dart",
+    "smoke": "node -r tsconfig-paths/register -r ts-node/register scripts/smoke.ts"
   },
   "dependencies": {
+    "@asteasolutions/zod-to-openapi": "8.5.0",
+    "@faker-js/faker": "10.5.0",
     "compression": "^1.8.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "express-validator": "^7.3.2",
     "helmet": "^8.1.0",
     "hpp": "^0.2.3",
     "morgan": "^1.10.1",
     "socket.io": "^4.8.3",
+    "swagger-ui-express": "5.0.1",
     "tslib": "^2.8.1",
-    "winston": "^3.19.0"
+    "winston": "^3.19.0",
+    "zod": "4.4.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",
@@ -39,6 +46,7 @@
     "@types/hpp": "^0.2.7",
     "@types/morgan": "^1.9.10",
     "@types/node": "25.9.1",
+    "@types/swagger-ui-express": "4.1.8",
     "@typescript-eslint/eslint-plugin": "^8.59.4",
     "@typescript-eslint/parser": "^8.59.4",
     "eslint": "10.4.0",

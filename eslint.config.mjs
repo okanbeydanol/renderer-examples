@@ -482,4 +482,15 @@ export default [
       'prettier/prettier': 'error',
     },
   },
+  {
+    /* ------------------------------------------------------
+     * PROJECT OVERRIDES (mock-api skeleton)
+     * sort-keys forces alphabetical object keys in every schema/config object.
+     * That fights fast resource authoring and makes freshly generated
+     * scaffolds fail lint immediately, with no correctness benefit — disabled.
+     * ------------------------------------------------------ */
+    rules: {
+      'sort-keys': 'off',
+    },
+  },
 ];

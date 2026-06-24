@@ -1,7 +1,10 @@
-import { exampleRoute } from '@routes/example.route';
+import { usersRoute } from '@/resources/users/users.routes';
+import { productsRoute } from '@/resources/products/products.routes';
+import { exampleRoute } from '@/resources/example/example.routes';
 import { App } from '@/app';
 
-// Register every route module here. Each one is an `IRoute` ({ path, route }).
-const app = App([exampleRoute]);
+// Register every resource here. Importing a resource module also registers its
+// OpenAPI definitions, so the spec at /openapi.json stays complete.
+const app = App([usersRoute, productsRoute, exampleRoute]);
 
 void app.listen();

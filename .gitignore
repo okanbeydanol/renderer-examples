@@ -6,6 +6,10 @@
 /dist
 *.tsbuildinfo
 
+# Generated artifacts (regenerate with npm run spec:export / gen:dart-client)
+/openapi.json
+/clients
+
 # Logs
 *.log
 npm-debug.log*

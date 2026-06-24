@@ -1,15 +1,15 @@
 {
+  "ts-node": {
+    "transpileOnly": true
+  },
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
       "@config/*": ["./src/config/*"],
-      "@controllers/*": ["./src/controllers/*"],
       "@middlewares/*": ["./src/middlewares/*"],
       "@types/*": ["./src/types/*"],
       "@utils/*": ["./src/utils/*"],
-      "@exceptions/*": ["./src/exceptions/*"],
-      "@routes/*": ["./src/routes/*"],
-      "@validators/*": ["./src/validators/*"]
+      "@exceptions/*": ["./src/exceptions/*"]
     },
     "typeRoots": ["node_modules/@types"],
     "target": "ES2022",

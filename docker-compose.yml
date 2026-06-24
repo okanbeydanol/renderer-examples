@@ -1,0 +1,14 @@
+services:
+  mock-api:
+    build: .
+    ports:
+      - '4000:4000'
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - ORIGIN=*
+      - CREDENTIALS=true
+      - JSON_LIMIT=30
+      - MOCK_LATENCY_MS=0
+      - FAKER_SEED=42
+    restart: unless-stopped

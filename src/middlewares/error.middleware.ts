@@ -1,6 +1,21 @@
 import type { NextFunction, Request, Response } from 'express';
 import { logger } from '@/utils/logger';
+import { fail } from '@/core/envelope';
 import type { HttpException } from '@/exceptions/HttpException';
+
+const codeForStatus = (status: number): string => {
+  if (status === 404) {
+    return 'NOT_FOUND';
+  }
+  if (status === 400) {
+    return 'BAD_REQUEST';
+  }
+  if (status >= 500) {
+    return 'INTERNAL_ERROR';
+  }
+
+  return 'ERROR';
+};
 
 const errorMiddleware = (
   error: HttpException,
@@ -12,10 +27,9 @@ const errorMiddleware = (
     const status: number = error.status || 500;
     const message: string = error.message || 'Something went wrong';
 
-    logger.info(`[${req.method}] ${req.path} Status: ${status}, Message: ${message}`);
-    // Use the same { status: 'error', message } body as controllers and the
-    // 404 handler. The numeric HTTP code goes in res.status() only.
-    res.status(status).json({ message, status: 'error' });
+    logger.info(`[${req.method}] ${req.path} -> ${status}: ${message}`);
+    // Errors go out in the same { error: { code, message } } envelope the spec promises.
+    res.status(status).json(fail(codeForStatus(status), message));
   } catch (err) {
     next(err);
   }
