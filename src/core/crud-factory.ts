@@ -114,7 +114,9 @@ export const createCrudResource = <T extends IIdentifiable>(
     path,
     tags: [tag],
     summary: `Create a ${component}`,
-    request: { body: { content: { 'application/json': { schema: entity.input } } } },
+    request: {
+      body: { required: true, content: { 'application/json': { schema: entity.input } } },
+    },
     responses: {
       201: {
         description: 'Created',
@@ -136,13 +138,14 @@ export const createCrudResource = <T extends IIdentifiable>(
     summary: `Replace a ${component}`,
     request: {
       params: idParam,
-      body: { content: { 'application/json': { schema: entity.input } } },
+      body: { required: true, content: { 'application/json': { schema: entity.input } } },
     },
     responses: {
       200: {
         description: 'Updated',
         content: { 'application/json': { schema: dataEnvelope(Entity) } },
       },
+      400: jsonError,
       404: jsonError,
     },
   });

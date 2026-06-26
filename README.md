@@ -170,10 +170,10 @@ typed API client instead of hand-writing HTTP calls.
 
 CORS is fully open. Base URL depends on where the app runs:
 
-| Where the app runs        | Base URL                          |
-| ------------------------- | --------------------------------- |
-| Web / desktop / simulator | `http://localhost:4000`           |
-| Android emulator          | `http://10.0.2.2:4000`            |
+| Where the app runs            | Base URL                          |
+| ----------------------------- | --------------------------------- |
+| Web / desktop / iOS simulator | `http://localhost:4000`           |
+| Android emulator              | `http://10.0.2.2:4000`            |
 | Physical device (same Wi-Fi) | `http://<your-LAN-IP>:4000`    |
 | Remote teammates          | a tunnel (ngrok / Cloudflare) or the Docker deploy below |
 
@@ -241,7 +241,7 @@ src/
 │  └─ example/ example.routes.ts        # custom non-CRUD example
 ├─ middlewares/error.middleware.ts      # turns errors into the error envelope
 ├─ exceptions/HttpException.ts          # throw new HttpException(404, '…')
-└─ utils/                               # logger, generic assertions
+└─ utils/logger.ts                      # winston console logger + morgan stream
 ```
 
 See [CLAUDE.md](CLAUDE.md) for the architecture rationale and conventions.

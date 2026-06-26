@@ -103,6 +103,13 @@ const main = async (): Promise<void> => {
     assert.equal(afterCreate.body.meta.total, list.body.meta.total + 1);
     log('PASS  state persists (total incremented)');
 
+    const createdId = created.body.data.id;
+    const del = await req('DELETE', `/users/${createdId}`);
+    assert.equal(del.status, 204);
+    const gone = await req('GET', `/users/${createdId}`);
+    assert.equal(gone.status, 404);
+    log('PASS  DELETE /users/:id -> 204 then 404');
+
     const empty = await req('GET', '/users?_empty=true');
     assert.equal(empty.body.data.length, 0);
     log('PASS  ?_empty=true -> empty list');

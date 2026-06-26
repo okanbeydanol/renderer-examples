@@ -46,8 +46,10 @@ import type { ${component} } from '@/resources/${plural}/${plural}.schema';
 export const fake${component} = (): ${component} => ({
   id: faker.string.uuid(),
   createdAt: faker.date.recent({ days: 30 }).toISOString(),
-  name: faker.commerce.productName(),
-  // TODO: generate the rest of your fields with faker
+  name: faker.lorem.words({ min: 1, max: 3 }),
+  // TODO: generate one realistic value per schema field, e.g.
+  // status: faker.helpers.arrayElement(['open', 'closed']),
+  // amount: faker.number.float({ min: 1, max: 100, fractionDigits: 2 }),
 });
 `;
 

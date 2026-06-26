@@ -44,12 +44,21 @@ export const paginate = <T extends AnyRecord>(
     const [field, dir] = query.sort.split(':');
     const descending = dir === 'desc';
     result.sort((a, b) => {
-      const av = a[field] as string | number;
-      const bv = b[field] as string | number;
-      if (av === bv) {
+      const av = a[field];
+      const bv = b[field];
+      const aNil = av === null || typeof av === 'undefined';
+      const bNil = bv === null || typeof bv === 'undefined';
+      if (aNil && bNil) {
         return 0;
       }
-      const order = av < bv ? -1 : 1;
+      // Missing values sort to the end regardless of direction.
+      if (aNil) {
+        return 1;
+      }
+      if (bNil) {
+        return -1;
+      }
+      const order = (av as string | number) < (bv as string | number) ? -1 : 1;
 
       return descending ? -order : order;
     });

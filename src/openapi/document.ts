@@ -16,7 +16,9 @@ export const buildOpenApiDocument = (): ReturnType<OpenApiGeneratorV3['generateD
       version: '1.0.0',
       description:
         'Mock API for Flutter frontend development. Responses are dummy data. ' +
-        'This spec is the contract — hand it to the real backend team to build against.',
+        'This spec is the contract — hand it to the real backend team to build against. ' +
+        'NOTE: the mock-only controls (?_delay, ?_status, ?_empty and the X-Mock-* headers) ' +
+        'and FORCED_* error codes are test helpers, NOT part of the contract — ignore them when building the backend.',
     },
     servers: [{ url: '/' }],
   });

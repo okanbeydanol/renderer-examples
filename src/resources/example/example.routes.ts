@@ -3,7 +3,7 @@ import { z } from '@/openapi/zod';
 import { registry } from '@/openapi/registry';
 import { resourceIndex } from '@/core/registry-index';
 import { errorSchema, ok } from '@/core/envelope';
-import { HttpException } from '@/exceptions/HttpException';
+import { validateBody } from '@/core/validate';
 import type { IRoute } from '@/types/IRoute';
 
 // REFERENCE: a hand-written (non-CRUD) resource. Use this pattern when an
@@ -39,7 +39,7 @@ registry.registerPath({
   path: '/example/echo',
   tags: ['Example'],
   summary: 'Echo the posted body back',
-  request: { body: { content: { 'application/json': { schema: echoBody } } } },
+  request: { body: { required: true, content: { 'application/json': { schema: echoBody } } } },
   responses: {
     200: {
       description: 'Echoed',
@@ -51,12 +51,10 @@ registry.registerPath({
     },
   },
 });
-router.post('/example/echo', (req, res) => {
-  const parsed = echoBody.safeParse(req.body);
-  if (!parsed.success) {
-    throw new HttpException(400, 'Body must include a non-empty "message" string');
-  }
-  res.json(ok(parsed.data));
+// Reuse the same Zod validation middleware the CRUD factory uses.
+// Custom routes then get consistent 400s and a smaller handler.
+router.post('/example/echo', validateBody(echoBody), (req, res) => {
+  res.json(ok(req.body));
 });
 
 resourceIndex.push({ kind: 'custom', name: 'example', path: '/example' });

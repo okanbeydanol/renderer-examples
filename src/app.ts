@@ -9,7 +9,7 @@ import { faker } from '@faker-js/faker';
 
 import express, { json, urlencoded } from 'express';
 import errorMiddleware from '@middlewares/error.middleware';
-import { FAKER_SEED, JSON_LIMIT, LOG_FORMAT, ORIGIN, PORT } from '@/config/index';
+import { CREDENTIALS, FAKER_SEED, JSON_LIMIT, LOG_FORMAT, ORIGIN, PORT } from '@/config/index';
 import { logger, stream } from '@/utils/logger';
 import type { IRoute } from '@/types/IRoute';
 import { CoreSocketProvider, type ISocketProviderType } from '@/socket';
@@ -24,7 +24,7 @@ const app = express();
 // Socket.IO is attached to the same HTTP server Express runs on.
 export const socketProvider: ISocketProviderType = CoreSocketProvider(app);
 
-const port = PORT ?? 4000;
+const port = Number.parseInt(PORT ?? '4000', 10);
 const format = LOG_FORMAT ?? 'dev';
 const origin = ORIGIN ?? '*';
 const jsonLimit = JSON_LIMIT ?? '30';
@@ -34,7 +34,7 @@ const initializeMiddlewares = (): void => {
   // CSP disabled so Swagger UI's inline assets render.
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(morgan(format, { stream }));
-  app.use(cors({ credentials: true, origin }));
+  app.use(cors({ credentials: CREDENTIALS, origin }));
   app.use(compression());
   app.use(json({ limit: `${jsonLimit}mb` }));
   app.use(urlencoded({ extended: true }));

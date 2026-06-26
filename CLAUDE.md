@@ -59,6 +59,7 @@ is what makes the exported contract trustworthy.
     `?_status` / `X-Mock-Status`, and the `MOCK_LATENCY_MS` baseline. (`?_empty` is
     handled in the CRUD list handler.)
   - `registry-index.ts` — `resourceIndex[]`, surfaced at `GET /`.
+- `src/utils/logger.ts` — winston console logger + the morgan stream adapter.
 - `src/resources/<name>/` — one folder per resource: `*.schema.ts`, `*.fake.ts`,
   `*.routes.ts`. `users` + `products` are CRUD examples; `example` is the
   hand-written non-CRUD pattern.
@@ -116,7 +117,7 @@ Express handler and call `registry.registerPath({...})` yourself.
 - `npm run spec:export` — write `openapi.json`
 - `npm run gen:resource <Name>` — scaffold a resource
 - `npm run gen:dart-client` — export spec + generate a Dart/Dio client (needs Java)
-- `npm run lint` / `lint:fix` — ESLint over `src/`
+- `npm run lint` / `npm run lint:fix` — ESLint over `src/`
 
 ## Auth
 
